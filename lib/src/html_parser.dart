@@ -198,8 +198,9 @@ class _HtmlParserState extends State<HtmlParser> {
       name: '[Tree Root]',
       children: [],
       node: widget.htmlData,
-      style: Style.fromTextStyle(DefaultTextStyle.of(context)
-          .style), //TODO this was Theme.of(context).textTheme.bodyText2!. Compare.
+      style: Style.fromTextStyle(DefaultTextStyle.of(context).style).merge(
+        Style(color: Colors.blue), // Ép toàn bộ gốc của cây HTML thành màu xanh
+      ),
     );
 
     for (var node in widget.htmlData.nodes) {
@@ -318,6 +319,11 @@ class _HtmlParserState extends State<HtmlParser> {
         tree.style = tree.style.merge(style);
       }
     });
+
+    // ➔ ĐOẠN CUSTOM: Ép cứng màu xanh tại tầng xử lý đệ quy cuối cùng
+    if (tree.name == '[Tree Root]' || tree.name == 'body') {
+      tree.style = tree.style.merge(Style(color: Colors.blue));
+    }
 
     // Cascade applicable styles down the tree. Recurse for all children
     for (final child in tree.children) {
