@@ -199,7 +199,9 @@ class _HtmlParserState extends State<HtmlParser> {
       children: [],
       node: widget.htmlData,
       style: Style.fromTextStyle(DefaultTextStyle.of(context).style).merge(
-        Style(color: Colors.blue), // Ép toàn bộ gốc của cây HTML thành màu xanh
+        Style(
+            color: Colors
+                .greenAccent), // Ép toàn bộ gốc của cây HTML thành màu xanh
       ),
     );
 
